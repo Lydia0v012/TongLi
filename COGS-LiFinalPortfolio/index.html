@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tong Li | Business Economics Portfolio</title>
+    
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-yellow: #FFD700;
+            --yellow-light: #FFF8DC;
+            --yellow-dark: #FFC107;
+            --accent-blue: #1E40AF;
+            --dark-gray: #1F2937;
+            --light-gray: #F9FAFB;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', 'Source Sans Pro', sans-serif;
+            color: var(--dark-gray);
+            line-height: 1.7;
+            background-color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+       
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: var(--dark-gray);
+        }
+        
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 800;
+            font-size: 4rem;
+            letter-spacing: -0.5px;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--dark-gray) 0%, #374151 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.8rem;
+            }
+        }
+        
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 3rem;
+            font-size: 2.2rem;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background-color: var(--primary-yellow);
+        }
+        
+        
+        .navbar {
+            padding: 1.5rem 0;
+            background-color: white;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--dark-gray) !important;
+        }
+        
+        .navbar-nav .nav-link {
+            font-weight: 500;
+            color: var(--dark-gray) !important;
+            margin: 0 0.8rem;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+        
+        .navbar-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-yellow);
+            transition: width 0.3s ease;
+        }
+        
+        .navbar-nav .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .nav-resume-btn {
+            background-color: var(--primary-yellow);
+            color: var(--dark-gray) !important;
+            font-weight: 600;
+            padding: 0.5rem 1.5rem !important;
+            border-radius: 4px;
+            margin-left: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-resume-btn:hover {
+            background-color: var(--yellow-dark);
+            transform: translateY(-2px);
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding: 6rem 0;
+            background: linear-gradient(135deg, #ffffff 0%, var(--yellow-light) 100%);
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--primary-yellow) 0%, transparent 70%);
+            opacity: 0.15;
+            z-index: 0;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: #4B5563;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+        
+        .hero-highlight {
+            color: var(--dark-gray);
+            font-weight: 600;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .hero-highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background-color: var(--primary-yellow);
+            opacity: 0.4;
+            z-index: -1;
+        }
+        
+        .hero-actions {
+            margin-top: 2.5rem;
+        }
+        
+        .content-section {
+            padding: 5rem 0;
+        }
+        
+        .content-section:nth-child(even) {
+            background-color: var(--light-gray);
+        }
+        
+        .edu-card, .skill-card, .exp-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            height: 100%;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .edu-card:hover, .skill-card:hover, .exp-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        }
+        
+        .edu-icon, .skill-icon, .exp-icon {
+            width: 60px;
+            height: 60px;
+            background-color: var(--yellow-light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: var(--dark-gray);
+            font-size: 1.5rem;
+        }
+        
+        .edu-card .edu-icon {
+            background-color: #E0F2FE;
+            color: var(--accent-blue);
+        }
+        
+        .skill-card .skill-icon {
+            background-color: var(--yellow-light);
+            color: var(--dark-gray);
+        }
+        
+        .exp-card .exp-icon {
+            background-color: #FEF3C7;
+            color: #92400E;
+        }
+        
+        .skill-badge {
+            display: inline-block;
+            padding: 0.5rem 1.2rem;
+            background-color: var(--yellow-light);
+            color: var(--dark-gray);
+            border-radius: 50px;
+            margin: 0.3rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+        
+        .skill-badge.primary {
+            background-color: var(--primary-yellow);
+            font-weight: 600;
+        }
+        
+        /* Timeline */
+        .timeline-item {
+            position: relative;
+            padding-left: 2.5rem;
+            margin-bottom: 2.5rem;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            background-color: var(--primary-yellow);
+            border-radius: 50%;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 16px;
+            width: 2px;
+            height: calc(100% + 1.5rem);
+            background-color: #E5E7EB;
+        }
+        
+        .timeline-item:last-child::after {
+            display: none;
+        }
+        
+        /* Projects */
+        .project-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            height: 100%;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        }
+        
+        .project-header {
+            background: linear-gradient(135deg, var(--yellow-light) 0%, white 100%);
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .project-content {
+            padding: 1.5rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-gray);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+        
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: white;
+        }
+        
+        .footer-contact {
+            color: #D1D5DB;
+            line-height: 1.8;
+        }
+        
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            margin-right: 0.8rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background-color: var(--primary-yellow);
+            color: var(--dark-gray);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem;
+            margin-top: 3rem;
+            color: #9CA3AF;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 3.2rem;
+            }
+            
+            .content-section {
+                padding: 4rem 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 4rem 0;
+                min-height: auto;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .navbar-nav .nav-link {
+                margin: 0.5rem 0;
+            }
+            
+            .nav-resume-btn {
+                margin-left: 0;
+                margin-top: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">Tong Li</a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ml-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-resume-btn" href="resume.pdf" target="_blank">
+                            <i class="fas fa-download mr-2"></i>Resume
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-section" id="home">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7">
+                    <div class="hero-content">
+                        <h1 class="hero-title">Tong Li</h1>
+                        <p class="hero-subtitle">
+                            Business Economics student at <span class="hero-highlight">UC San Diego</span> with a focus on 
+                            <span class="hero-highlight">data analysis</span> and <span class="hero-highlight">economic modeling</span>. 
+                            Passionate about transforming complex data into actionable insights for business decision-making.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-5 d-none d-lg-block">
+                    <div style="width: 300px; height: 300px; background: radial-gradient(circle, var(--primary-yellow) 0%, transparent 70%); opacity: 0.2; position: absolute; right: 10%; top: 20%; border-radius: 50%;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section" id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="edu-card">
+                        <div class="edu-icon">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <h3>Academic Profile</h3>
+                        <p class="mb-4">
+                            I am a dedicated second-year undergraduate student at UC San Diego, pursuing a Bachelor of Science in Business Economics. 
+                            My academic journey has been focused on developing strong analytical capabilities through rigorous coursework in economics, 
+                            statistics, and data analysis.
+                        </p>
+                        <p>
+                            What drives me is the intersection of economic theory and practical business applications. 
+                            I believe that data-driven insights are crucial for effective decision-making in today's complex business environment.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section bg-light" id="education">
+        <div class="container">
+            <h2 class="section-title">Education</h2>
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="edu-card">
+                        <div class="edu-icon">
+                            <i class="fas fa-university"></i>
+                        </div>
+                        <h4>University of California, San Diego</h4>
+                        <h5 class="text-muted mb-3">Bachelor of Science in Business Economics</h5>
+                        <p class="text-muted mb-3"><i class="far fa-calendar mr-2"></i>Expected June 2027 | La Jolla, CA</p>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fas fa-check text-success mr-2"></i> Second-year undergraduate student</li>
+                            <li class="mb-2"><i class="fas fa-check text-success mr-2"></i> Relevant coursework in Economics, Statistics, Data Analysis</li>
+                            <li><i class="fas fa-check text-success mr-2"></i> Developing quantitative and analytical skills</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="edu-card">
+                        <div class="edu-icon">
+                            <i class="fas fa-school"></i>
+                        </div>
+                        <h4>Eleanor Roosevelt High School</h4>
+                        <h5 class="text-muted mb-3">High School Diploma</h5>
+                        <p class="text-muted mb-3"><i class="far fa-calendar mr-2"></i>Graduated 2024 | Eastvale, CA</p>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fas fa-check text-success mr-2"></i> Developed strong foundation in mathematics</li>
+                            <li class="mb-2"><i class="fas fa-check text-success mr-2"></i> Advanced analytical thinking and problem-solving</li>
+                            <li><i class="fas fa-check text-success mr-2"></i> Active in academic and community activities</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section" id="skills">
+        <div class="container">
+            <h2 class="section-title">Skills & Expertise</h2>
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h4>Analytical & Professional Skills</h4>
+                        <ul class="list-unstyled mb-4">
+                            <li class="mb-2"><i class="fas fa-chart-line text-primary mr-2"></i> Strong analytical and quantitative skills</li>
+                            <li class="mb-2"><i class="fas fa-users text-primary mr-2"></i> Effective communication and teamwork</li>
+                            <li class="mb-2"><i class="fas fa-tasks text-primary mr-2"></i> Project management and organization</li>
+                            <li class="mb-2"><i class="fas fa-lightbulb text-primary mr-2"></i> Problem-solving and critical thinking</li>
+                            <li><i class="fas fa-clipboard-check text-primary mr-2"></i> Attention to detail and accuracy</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <h4>Technical Proficiency</h4>
+                        <div class="mt-3">
+                            <span class="skill-badge primary">Excel</span>
+                            <span class="skill-badge primary">Google Sheets</span>
+                            <span class="skill-badge">Python</span>
+                            <span class="skill-badge">R</span>
+                            <span class="skill-badge">STATA</span>
+                            <span class="skill-badge">Tableau</span>
+                            <span class="skill-badge">Data Analysis</span>
+                            <span class="skill-badge">Statistics</span>
+                            <span class="skill-badge">Data Visualization</span>
+                            <span class="skill-badge">Microsoft Office</span>
+                            <span class="skill-badge">Google Workspace</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section bg-light" id="experience">
+        <div class="container">
+            <h2 class="section-title">Volunteer Experience</h2>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <h4>Lansum Music Festival</h4>
+                            <p class="text-muted mb-2">July 28, 2019</p>
+                            <p>Assisted with event coordination, attendee support, and logistical operations for a community music festival.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h4>Fall Festival Community Event</h4>
+                            <p class="text-muted mb-2">October 2, 2021</p>
+                            <p>Supported community engagement activities and helped organize family-friendly festival attractions.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h4>Taste of Eastvale</h4>
+                            <p class="text-muted mb-2">2022</p>
+                            <p>Prepared and coordinated with the city of Eastvale for a culinary showcase celebrating local diversity.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h4>Rondon PTA Movie Night</h4>
+                            <p class="text-muted mb-2">2022</p>
+                            <p>Helped organize and run a community movie night event for local families and students.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h4>International Food Festival</h4>
+                            <p class="text-muted mb-2">2023</p>
+                            <p>Volunteered at Eastvale's first annual International Food Festival, assisting with setup and guest services.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section" id="projects">
+        <div class="container">
+            <h2 class="section-title">Academic Projects</h2>
+            <div class="row">
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="project-card">
+                        <div class="project-header">
+                            <h4 class="mb-0">Economic Data Analysis</h4>
+                        </div>
+                        <div class="project-content">
+                            <p>Analyzed economic trends using Python and R, creating visualizations of market data for coursework.</p>
+                            <div class="mt-3">
+                                <span class="skill-badge">Python</span>
+                                <span class="skill-badge">R</span>
+                                <span class="skill-badge">Tableau</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="project-card">
+                        <div class="project-header">
+                            <h4 class="mb-0">Statistical Modeling</h4>
+                        </div>
+                        <div class="project-content">
+                            <p>Built regression models in STATA to analyze relationships between economic variables and business outcomes.</p>
+                            <div class="mt-3">
+                                <span class="skill-badge">STATA</span>
+                                <span class="skill-badge">Statistics</span>
+                                <span class="skill-badge">Excel</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="project-card">
+                        <div class="project-header">
+                            <h4 class="mb-0">Portfolio Development</h4>
+                        </div>
+                        <div class="project-content">
+                            <p>Designed and developed this responsive portfolio website using HTML, CSS, and Bootstrap as part of COGS3 coursework.</p>
+                            <div class="mt-3">
+                                <span class="skill-badge">HTML/CSS</span>
+                                <span class="skill-badge">Bootstrap</span>
+                                <span class="skill-badge">GitHub Pages</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="footer-logo">Tong Li</div>
+                    <p class="footer-contact">
+                        Business Economics Student<br>
+                        University of California, San Diego<br>
+                        Expected Graduation: June 2027
+                    </p>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <h5 class="text-white mb-3">Contact & Connect</h5>
+                    <p class="footer-contact mb-4">
+                        <i class="fas fa-envelope mr-2"></i> tol016@ucsd.edu<br>
+                        <i class="fas fa-map-marker-alt mr-2"></i> La Jolla, California
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link" title="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="resume.pdf" class="social-link" title="Resume"><i class="fas fa-file-pdf"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    <div class="copyright text-center">
+                        <p>&copy; 2024 Tong Li. This portfolio was created as part of UCSD COGS3 - Introduction to Computing.</p>
+                        <p class="mb-0">Designed and developed with HTML, CSS, and Bootstrap 4.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    
+    <script>
+        $(document).ready(function(){
+            $("a").on('click', function(event) {
+                if (this.hash !== "") {
+                    event.preventDefault();
+                    var hash = this.hash;
+                    
+                    $('html, body').animate({
+                        scrollTop: $(hash).offset().top - 80
+                    }, 800, function(){
+                        window.location.hash = hash;
+                    });
+                }
+            });
+            
+            $(window).scroll(function() {
+                if ($(window).scrollTop() > 50) {
+                    $('.navbar').addClass('navbar-scrolled');
+                } else {
+                    $('.navbar').removeClass('navbar-scrolled');
+                }
+            });
+        });
+        <script>
+    $(document).ready(function(){
+        $("a.nav-link, a.btn").on('click', function(event) {
+            if (this.hash !== "") {
+                event.preventDefault();
+                var hash = this.hash;
+                
+                var targetOffset = $(hash).offset().top - 80;
+                
+                $('html, body').animate({
+                    scrollTop: targetOffset
+                }, 800, function(){
+                    window.location.hash = hash;
+                });
+            }
+        });
+        
+        $(window).scroll(function() {
+            if ($(window).scrollTop() > 50) {
+                $('.navbar').addClass('navbar-scrolled');
+            } else {
+                $('.navbar').removeClass('navbar-scrolled');
+            }
+        });
+        
+        $(document).on('click', '.navbar-collapse.show', function(e) {
+            if ($(e.target).is('a') && $(e.target).attr('class') != 'dropdown-toggle') {
+                $(this).collapse('hide');
+            }
+        });
+        
+        $('.navbar-nav>li>.nav-link').on('click', function(){
+            $('.navbar-collapse').collapse('hide');
+        });
+    });
+</script>
+    </script>
+</body>
+</html>
